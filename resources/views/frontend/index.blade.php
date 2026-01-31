@@ -1,15 +1,43 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Coming Soon')
+@section('title', 'Home')
 
 @section('content')
-<div class="flex flex-col items-center justify-center text-center" style="min-height: calc(100vh - 20rem);">
-    <div>
-        <h1 class="text-6xl font-bold text-brand-secondary font-serif">Coming Soon</h1>
-        <p class="mt-4 text-lg text-brand-text-light">We are working hard to bring you something amazing. Stay tuned!</p>
-    </div>
-    <div class="mt-8">
-        <img src="https://i.giphy.com/media/sIIhZliB2McAo/giphy.gif" alt="Coming Soon" class="mx-auto rounded-lg shadow-lg" style="max-width: 400px;">
+<div class="container mx-auto py-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="md:col-span-2">
+            @if($articles->count() > 0)
+                <div class="grid grid-cols-1 gap-8">
+                    @foreach($articles as $article)
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="p-6">
+                                <h2 class="text-2xl font-bold text-brand-primary mb-2">{{ $article->title }}</h2>
+                                <p class="text-brand-text-light mb-4">{{ $article->created_at->format('M d, Y') }} by {{ $article->user->name }} in <a href="#" class="text-brand-primary">{{ $article->category->name }}</a></p>
+                                <p class="text-brand-text-light">{{ Str::limit($article->content, 150) }}</p>
+                                <a href="{{ route('frontend.show', $article->slug) }}" class="text-brand-primary font-bold mt-4 inline-block">Read More</a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <h2 class="text-2xl font-bold text-brand-primary mb-2">No articles found</h2>
+                        <p class="text-brand-text-light">There are no articles to display at the moment. Please check back later.</p>
+                    </div>
+                </div>
+            @endif
+        </div>
+        <div class="md:col-span-1">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-brand-primary mb-4">Categories</h3>
+                <ul>
+                    <li class="mb-2"><a href="#" class="text-brand-text-light">Technology</a></li>
+                    <li class="mb-2"><a href="#" class="text-brand-text-light">Politics</a></li>
+                    <li class="mb-2"><a href="#" class="text-brand-text-light">Sports</a></li>
+                </ul>
+            </div>
+        </div>
     </div>
 </div>
 @endsection

@@ -18,7 +18,7 @@
         <div class="container mx-auto px-4 flex justify-between items-center py-4">
             <div class="flex items-center space-x-4">
                 <div class="text-4xl font-bold font-serif text-brand-secondary">
-                    <a href="{{ url('/') }}">சிகரம் News</a>
+                    <a href="{{ route('frontend.index') }}">சிகரம் News</a>
                 </div>
                 <a href="#" class="bg-red-600 text-white px-3 py-1 text-sm font-bold rounded-md flex items-center space-x-2 animate-pulse">
                     <span class="relative flex h-3 w-3">
@@ -61,12 +61,13 @@
     <nav class="bg-white border-b">
         <div class="container mx-auto px-4">
             <div class="hidden md:flex justify-center items-center space-x-8 py-2">
-                <a href="#" class="font-semibold text-gray-700 hover:text-brand-accent">தமிழ்நாடு</a>
-                <a href="#" class="font-semibold text-gray-700 hover:text-brand-accent">இந்தியா</a>
-                <a href="#" class="font-semibold text-gray-700 hover:text-brand-accent">உலகம்</a>
-                <a href="#" class="font-semibold text-gray-700 hover:text-brand-accent">அரசியல்</a>
-                <a href="#" class="font-semibold text-gray-700 hover:text-brand-accent">சினிமா</a>
-                <a href="#" class="font-semibold text-gray-700 hover:text-brand-accent">விளையாட்டு</a>
+                <a href="{{ route('frontend.tamil-nadu') }}" class="font-semibold text-gray-700 hover:text-brand-accent">தமிழ்நாடு</a>
+                <a href="{{ route('frontend.india') }}" class="font-semibold text-gray-700 hover:text-brand-accent">இந்தியா</a>
+                <a href="{{ route('frontend.world') }}" class="font-semibold text-gray-700 hover:text-brand-accent">உலகம்</a>
+                <a href="{{ route('frontend.politics') }}" class="font-semibold text-gray-700 hover:text-brand-accent">அரசியல்</a>
+                <a href="{{ route('frontend.cinema') }}" class="font-semibold text-gray-700 hover:text-brand-accent">சினிமா</a>
+                <a href="{{ route('frontend.sports') }}" class="font-semibold text-gray-700 hover:text-brand-accent">விளையாட்டு</a>
+                <a href="{{ route('frontend.technology') }}" class="font-semibold text-gray-700 hover:text-brand-accent">தொழில்நுட்பம்</a>
             </div>
         </div>
     </nav>
@@ -92,19 +93,18 @@
     @endif
 </header>
 
-    <!-- Search Overlay -->
-    <div x-show="searchOpen" @keydown.escape.window="searchOpen = false" class="fixed inset-0 bg-black bg-opacity-75 z-50 flex items-start justify-center pt-16" x-cloak>
-        <div class="relative bg-white rounded-lg w-full max-w-3xl p-8" @click.away="searchOpen = false">
-            <h2 class="text-2xl font-bold mb-6 font-serif text-brand-secondary">Search News</h2>
-            <form action="{{ route('frontend.search') }}" method="GET">
-                <div class="flex items-center border-b-2 border-brand-accent pb-2">
-                    <input type="text" name="query" class="w-full text-xl border-none focus:ring-0" placeholder="Type your search in Tamil or English..." autofocus>
-                    <button type="submit" class="text-brand-accent">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    </button>
-                </div>
-            </form>
-            <p class="text-sm text-gray-500 mt-2">Press Esc to close</p>
-        </div>
+<!-- Search Overlay -->
+<div x-show="searchOpen" @keydown.escape.window="searchOpen = false" class="fixed inset-0 bg-black bg-opacity-75 z-50 flex items-start justify-center pt-16" x-cloak>
+    <div class="relative bg-white rounded-lg w-full max-w-3xl p-8" @click.away="searchOpen = false">
+        <h2 class="text-2xl font-bold mb-6 font-serif text-brand-secondary">Search News</h2>
+        <form action="{{ route('frontend.search') }}" method="GET">
+            <div class="flex items-center border-b-2 border-brand-accent pb-2">
+                <input type="text" name="query" class="w-full text-xl border-none focus:ring-0" placeholder="Type your search in Tamil or English..." autofocus>
+                <button type="submit" class="text-brand-accent">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </button>
+            </div>
+        </form>
+        <p class="text-sm text-gray-500 mt-2">Press Esc to close</p>
     </div>
-</header>
+</div>
