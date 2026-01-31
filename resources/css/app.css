@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+.marquee-container {
+    animation: marquee 30s linear infinite;
+}
+
+.marquee-container:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Thumb-friendly spacing for mobile */
+@media (max-width: 768px) {
+    .thumb-spacing > * + * {
+        margin-top: 1.5rem;
+    }
+    .thumb-spacing-sm > * + * {
+        margin-top: 1rem;
+    }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
